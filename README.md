@@ -26,13 +26,13 @@ Nicknames live in `plugins/NickNames/nicknames.db`, keyed by player UUID, so the
 
 ## Build
 
-Requires JDK 25 and Maven:
+Requires JDK 25. The Gradle wrapper is included:
 
 ```
-mvn package
+./gradlew build
 ```
 
-The jar is written to `target/NickNames-<version>.jar`.
+The jar is written to `build/libs/NickNames-<version>.jar`.
 
 ## Authors
 
