@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Build
 
-Paper plugin (Paper API 26.3, JDK 25, Maven). No tests or linter are configured.
+Paper plugin (Paper API 26.3, JDK 25, Gradle Kotlin DSL with the Gradle wrapper). No tests or linter are configured.
 
 ```
-mvn package        # shaded jar -> target/NickNames-<version>.jar
+./gradlew build    # shaded jar -> build/libs/NickNames-<version>.jar
 ```
 
-The SQLite JDBC driver is bundled into the jar via maven-shade-plugin. `plugin.yml` uses `${version}` from `pom.xml` (resource filtering). CI is in `.github/workflows/` (`build.yml`, `publish.yml`).
+The SQLite JDBC driver is bundled into the jar via the Shadow plugin. `plugin.yml` uses `${version}`, which `processResources` fills from `plugin_version` in `gradle.properties`. CI is in `.github/workflows/` (`build.yml`, `publish.yml`).
 
 ## Architecture
 
@@ -22,3 +22,7 @@ Small plugin in `net.honeyberries.nickNames`; the pieces only make sense togethe
 - **`NicknameListener`** re-applies the saved nickname on `PlayerJoinEvent`. The DB lookup completes off-thread, so the result is applied via `player.getScheduler().run(...)` (Folia-style entity scheduler) rather than touching the Bukkit API from the DB thread.
 
 Both commands are player-only and have no permission nodes yet.
+
+## Releases
+
+Bump `plugin_version` in `gradle.properties` to release. The publish workflow reads it, skips if a GitHub release `v<version>` already exists, otherwise publishes to Modrinth (project `6g45w9N6`) with `Kir-Antipov/mc-publish@v3`, then creates the GitHub release. The Modrinth step needs a `MODRINTH_TOKEN` repo secret; without it the action only warns and Modrinth is silently skipped. Licensed GPL-3.0.
