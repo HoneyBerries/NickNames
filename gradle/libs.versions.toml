@@ -1,8 +1,8 @@
 [versions]
 # Keep the full stable Paper API pin explicit for Dependabot.
-paper = "26.3.build.273-stable"
+paper = "26.3.build.278-stable"
 shadow = "9.6.1"
-run-paper = "3.1.0"
+run-paper = "3.2.0"
 sqlite = "3.55.0.0"
 
 [libraries]
